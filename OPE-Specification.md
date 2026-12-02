@@ -867,7 +867,7 @@ A License Server SHOULD keep an append-only record of issuances (`jti`, `sub`, `
 
 ## 18. IANA Considerations
 
-OPE extends registries that OAuth and HTTP already maintain. None of these registrations has been requested yet; they will be filed before this specification advances past Working Draft (Roadmap). Until then every name below is provisional, and implementers SHOULD expect at most spelling changes.
+OPE extends registries that OAuth and HTTP already maintain. None of these registrations has been requested yet. The editor should file them before this specification advances past Working Draft (Roadmap), but registration is not a condition for advancing. Until a name is registered it is provisional, and implementers SHOULD expect at most spelling changes.
 
 | Registry | Entries | Defined in |
 |---|---|---|
@@ -1110,7 +1110,7 @@ Two v0.2 core decisions were made with ATProto in mind: Asset identifiers are de
 |---|---|---|
 | **Conformance kit** | Editor | JSON Schemas and signed test vectors (§16). Gate for advancing past Working Draft. |
 | **Second implementer** | Editor | One independent Client and one independent License Server (D8). Gate for advancing past Working Draft. |
-| **IANA registrations** | Editor | File the registrations in §18, coordinating the shared `License` names with RSL. Gate for advancing past Working Draft. |
+| **IANA registrations** | Editor | File the registrations in §18, coordinating the shared `License` names with RSL. Should be done before advancing past Working Draft, but not a gate. |
 | **Alignment proposal to RSL** | Editor | OPE stands alone (§0.1 goal 5). Separately, four issues have been filed with RSL's Technical Steering Committee that would improve RSL for all users: public clients and sender-constrained tokens, a structured token profile on RFC 9068, an RFC 7009 revocation endpoint, and a JSON serialization of terms. Once OPE has independent implementations, the editor intends to propose to the TSC how an RSL License Server could add the OPE profile for human subjects, and how a Publisher's RSL document could serve as OPE Terms. Whether to pursue that is RSL's decision; OPE's roadmap does not depend on the answer. |
 
 ## Worked Example: S1, Pro Feature in a Third-Party App
@@ -1206,7 +1206,7 @@ Structural. v0.1 was 24 sections in one document. v0.2 is a core of 19 sections 
 
 Known issue carried to revision 6: several gated Assets per feed item (an mp3 and an opus encoding, or an episode and its transcript).
 
-**Adoption (2026-12-02).** The comment period (2026-11-05 to 2026-11-19, <https://github.com/shellen/open-portable-entitlement/issues/23>) closed with no comments from outside the editor. The editor adopted v0.2, as revised during the comment period, as the current version of OPE; it supersedes v0.1, which stays at <https://feedspec.org/ope/spec/0.1/>. The changes made during the comment period are listed below: one correction (2026-11-06), which brought §11.4, §5.4, and Appendix B into line with §7.1 and added one requirement to §7.1, and informative clarifications and updates that change no requirement. Feedback from implementers designing an entitlement broker, recorded in the comment issue, is not acted on in v0.2; it bears on D4 (non-`https` identifiers) and on subjects that are not one person, and is left for a later revision. No other changes on adoption.
+**Adoption (2026-12-02).** The comment period (2026-11-05 to 2026-11-19, <https://github.com/shellen/open-portable-entitlement/issues/23>) closed with no comments from outside the editor. The editor adopted v0.2, as revised during the comment period, as the current version of OPE; it supersedes v0.1, which stays at <https://feedspec.org/ope/spec/0.1/>. The changes made during the comment period are listed below: one correction (2026-11-06), which brought §11.4, §5.4, and Appendix B into line with §7.1 and added one requirement to §7.1, and informative clarifications and updates that change no requirement. Feedback from implementers designing an entitlement broker, recorded in the comment issue, is not acted on in v0.2; it bears on D4 (non-`https` identifiers) and on subjects that are not one person, and is left for a later revision. One change to the Roadmap on adoption: filing the IANA registrations in §18 is recommended before advancing past Working Draft rather than required (§18, Roadmap). No other changes on adoption.
 
 **Update during the comment period (2026-11-13).** Informative only. Follows the atproto spaces proposal and alpha revised on 2026-11-12, as announced in the comment issue (<https://github.com/shellen/open-portable-entitlement/issues/23#issuecomment-6839596851>):
 - the alpha now uses `checkAccess`, as the notes already described;
