@@ -76,14 +76,17 @@ function renderSpec(mdPath) {
   return { html, nav, md };
 }
 
-// Which version /ope/spec/ shows. v0.2 is a proposed draft, open for public
-// comment; when it is adopted, set CURRENT to "0.2" and PROPOSED to null.
-const CURRENT = "0.1";
-const PROPOSED = "0.2";
-// Where comments on the proposed draft go: the call-for-comment issue, open
-// until 2026-11-19.
-const COMMENTS_URL = "https://github.com/shellen/open-portable-entitlement/issues/23";
-const COMMENTS_UNTIL = "November 19, 2026";
+// Which version /ope/spec/ shows. v0.2 was adopted after its public comment
+// period (2026-11-05 to 2026-11-19, issue #23) and supersedes v0.1, which stays
+// at /ope/spec/0.1/. To propose a later version, set PROPOSED to it.
+const CURRENT = "0.2";
+const PROPOSED = null;
+// When each version became the current one; older versions are shown as
+// superseded on the date the next one was adopted.
+const ADOPTED = {
+  "0.1": "March 27, 2026",
+  "0.2": "December 2, 2026",
+};
 
 const SOURCES = {
   "0.1": "archive/OPE-Specification-0.1.md",
@@ -99,8 +102,7 @@ export default function () {
     ...versions[CURRENT],
     current: CURRENT,
     proposed: PROPOSED,
-    commentsUrl: COMMENTS_URL,
-    commentsUntil: COMMENTS_UNTIL,
+    adopted: ADOPTED,
     versions,
   };
 }

@@ -1,5 +1,5 @@
-// ABOUTME: Serves the proposed OPE v0.2 specification markdown at /ope/spec/0.2.md.
-// ABOUTME: Mirrors /ope/spec.md for the proposed draft.
+// ABOUTME: Serves the OPE v0.2 specification markdown at /ope/spec/0.2.md.
+// ABOUTME: Permanent Markdown URL for v0.2, whichever version /ope/spec.md serves.
 
 export const data = {
   permalink: "/ope/spec/0.2.md",

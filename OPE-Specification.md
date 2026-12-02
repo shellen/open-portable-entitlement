@@ -1,14 +1,14 @@
 # Open Portable Entitlement (OPE)
 
-**Draft Specification v0.2**
+**Specification v0.2**
 
 | | |
 |---|---|
-| **Status** | Working Draft: proposed revision, open for public comment |
-| **Version** | 0.2, revision 5 (supersedes 0.1, 2026-03-27) |
-| **Date** | 2026-10-27 (revision 1: 2026-09-24; revisions 2 to 4: 2026-10-05) |
+| **Status** | Working Draft. Adopted 2026-12-02 as the current version of OPE, after public comment |
+| **Version** | 0.2 (supersedes 0.1, 2026-03-27) |
+| **Date** | 2026-12-02 (revision 5: 2026-10-27; revisions 2 to 4: 2026-10-05; revision 1: 2026-09-24) |
 | **Editor** | Jason Shellen <https://shellen.com> (@shellen.com on ATProto / Bluesky) |
-| **URL** | <https://feedspec.org/ope/spec/0.2/> while proposed; <https://feedspec.org/ope/spec/> once adopted |
+| **URL** | <https://feedspec.org/ope/spec/>; permanently <https://feedspec.org/ope/spec/0.2/>. v0.1 is at <https://feedspec.org/ope/spec/0.1/> |
 | **Source** | <https://github.com/shellen/open-portable-entitlement> |
 | **Issues** | <https://github.com/shellen/open-portable-entitlement/issues> |
 | **Changelog** | Appendix C, and `CHANGELOG.md` in the repository |
@@ -25,7 +25,7 @@ This is a Working Draft published by the editor for review by feed and podcast c
 
 v0.2 is a restructuring release. It adds no wire primitives of its own beyond the OAuth extension points it names (§18), shrinks the normative core to OAuth plus a small set of OPE-defined claims and objects, aligns its vocabulary with Really Simple Licensing (RSL) so that implementers of both use one set of words, and moves surface-specific material into profiles. Implementers of v0.1 should read Appendix C before anything else.
 
-v0.2 is published as a proposed revision for public comment, from 2026-11-05 to 2026-11-19, at <https://github.com/shellen/open-portable-entitlement/issues/23>. Until the comment period closes and the editor adopts it, v0.1 remains the published version of OPE at <https://feedspec.org/ope/spec/>. Comments may change this draft substantially.
+v0.2 was open for public comment from 2026-11-05 to 2026-11-19, at <https://github.com/shellen/open-portable-entitlement/issues/23>, and the editor adopted it on 2026-12-02. It supersedes v0.1, which remains available at <https://feedspec.org/ope/spec/0.1/>. Changes made during the comment period are listed in Appendix C. "Adopted" means v0.2 is the current version of OPE; it remains a Working Draft until the gates in the Roadmap are met (Part III).
 
 Comments go to the issue tracker. Substantive proposals should be filed as issues with a scenario, the text being changed, and replacement text.
 
@@ -1163,7 +1163,7 @@ A member buys the pro tier of *Inkwell*, a writing tool, and wants "pro export" 
 9. **Handle refusals.** On `401` with `invalid_token`, refresh once, then re-authorize. On `403` with `insufficient_scope`, authorize for this Asset. On `403` with `no_entitlement`, show the Offers; do not re-authorize. On `403` with `quota_exceeded`, tell the Subject; do not retry. On `503`, retry per `Retry-After`.
 10. **Refresh** before `exp`, sending the same `resource` the token was requested with (or, for a bundle, the Asset needed), and keep tokens in platform-private storage (§14).
 
-**Reference implementations.** The Eleventy demo (<https://github.com/shellen/ope-eleventy-demo>) implements this draft: a Publisher with the Feeds and Web profiles, a License Server, and a reader app. Its License Server also prototypes Profile E's managing app. It runs live, with a walkthrough at <https://feedspec.org/ope/demo/>. A production-grade License Server remains planned. Neither is a substitute for the conformance kit in §16.
+**Reference implementations.** The Eleventy demo (<https://github.com/shellen/ope-eleventy-demo>) implements v0.2: a Publisher with the Feeds and Web profiles, a License Server, and a reader app. Its License Server also prototypes Profile E's managing app. It runs live, with a walkthrough at <https://feedspec.org/ope/demo/>. A production-grade License Server remains planned. Neither is a substitute for the conformance kit in §16.
 
 ## Appendix C: Changes from v0.1
 
@@ -1205,6 +1205,8 @@ Structural. v0.1 was 24 sections in one document. v0.2 is a core of 19 sections 
 - *Scope metadata (editor decision of 2026-11-05).* Besides per-URL metadata, a Publisher may publish one RFC 9728 document for a whole scope, found from a feed's channel-level Offer or the new `ope_scope` challenge parameter, on the Asset's own origin. Clients parse metadata as JSON whatever its `Content-Type`, so static hosts work (§5.6, §7.1, §13.2, Profile A).
 
 Known issue carried to revision 6: several gated Assets per feed item (an mp3 and an opus encoding, or an episode and its transcript).
+
+**Adoption (2026-12-02).** The comment period (2026-11-05 to 2026-11-19, <https://github.com/shellen/open-portable-entitlement/issues/23>) closed with no comments from outside the editor. The editor adopted v0.2, as revised during the comment period, as the current version of OPE; it supersedes v0.1, which stays at <https://feedspec.org/ope/spec/0.1/>. The changes made during the comment period are listed below: one correction (2026-11-06), which brought §11.4, §5.4, and Appendix B into line with §7.1 and added one requirement to §7.1, and informative clarifications and updates that change no requirement. Feedback from implementers designing an entitlement broker, recorded in the comment issue, is not acted on in v0.2; it bears on D4 (non-`https` identifiers) and on subjects that are not one person, and is left for a later revision. No other changes on adoption.
 
 **Update during the comment period (2026-11-13).** Informative only. Follows the atproto spaces proposal and alpha revised on 2026-11-12, as announced in the comment issue (<https://github.com/shellen/open-portable-entitlement/issues/23#issuecomment-6839596851>):
 - the alpha now uses `checkAccess`, as the notes already described;

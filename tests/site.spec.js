@@ -46,14 +46,14 @@ test.describe("OPE Landing Page", () => {
     await expect(
       page.locator("h1", { hasText: "Your access, in every app" })
     ).toBeVisible();
-    await expect(page.locator("text=Draft v0.2 · Proposed, open for comment")).toBeVisible();
+    await expect(page.locator("text=Specification v0.2").first()).toBeVisible();
   });
 
   test("has link to spec", async ({ page }) => {
     await page.goto("/ope/");
-    const specLink = page.getByRole("link", { name: "Read the v0.2 Draft" }).first();
+    const specLink = page.getByRole("link", { name: "Read the v0.2 Spec" }).first();
     await expect(specLink).toBeVisible();
-    await expect(specLink).toHaveAttribute("href", /\/ope\/spec\/0\.2\/$/);
+    await expect(specLink).toHaveAttribute("href", /\/ope\/spec\/$/);
   });
 
   test("shows all five principles", async ({ page }) => {
@@ -144,7 +144,7 @@ test.describe("Namespaces", () => {
   test("ns/1.0 is marked withdrawn and points to 0.2", async ({ page }) => {
     await page.goto("/ope/ns/1.0/");
     const notice = page.getByRole("note");
-    await expect(notice).toContainText("Replaced in the v0.2 proposal");
+    await expect(notice).toContainText("Withdrawn in v0.2");
     await expect(notice.getByRole("link")).toHaveAttribute("href", /\/ope\/ns\/0\.2\//);
   });
 });
@@ -184,22 +184,27 @@ test.describe("Spec Page", () => {
 });
 
 test.describe("Spec Versions", () => {
-  test("/ope/spec/ is the published v0.1 and points to the v0.2 proposal", async ({ page }) => {
+  test("/ope/spec/ is the current v0.2", async ({ page }) => {
     await page.goto("/ope/spec/");
-    await expect(page.locator("article")).toContainText("Draft Specification v0.1");
+    await expect(page.locator("article")).toContainText("Specification v0.2");
     const notice = page.getByRole("note");
-    await expect(notice).toContainText("A revision is proposed");
-    await notice.getByRole("link", { name: "Read the v0.2 draft" }).click();
-    await expect(page).toHaveURL(/\/ope\/spec\/0\.2\/$/);
+    await expect(notice).toContainText("Current version");
+    await expect(notice).toContainText("adopted on December 2, 2026");
+    await expect(notice).not.toContainText(/comment/i);
   });
 
-  test("/ope/spec/0.2/ is the proposed draft and points back to v0.1", async ({ page }) => {
+  test("/ope/spec/0.2/ serves the same current version", async ({ page }) => {
     await page.goto("/ope/spec/0.2/");
-    await expect(page.locator("article")).toContainText("Draft Specification v0.2");
+    await expect(page.locator("article")).toContainText("Specification v0.2");
+    await expect(page.getByRole("note")).toContainText("Current version");
+  });
+
+  test("/ope/spec/0.1/ is marked superseded and points to v0.2", async ({ page }) => {
+    await page.goto("/ope/spec/0.1/");
     const notice = page.getByRole("note");
-    await expect(notice).toContainText("Proposed draft, open for comment");
-    await expect(notice.getByRole("link", { name: "Comment on GitHub" })).toHaveAttribute("href", /github\.com\/shellen\/open-portable-entitlement/);
-    await notice.getByRole("link", { name: "v0.1" }).click();
+    await expect(notice).toContainText("Superseded");
+    await expect(notice).toContainText("superseded by v0.2 on December 2, 2026");
+    await notice.getByRole("link", { name: "v0.2" }).click();
     await expect(page).toHaveURL(/\/ope\/spec\/$/);
   });
 
@@ -224,18 +229,20 @@ test.describe("Spec Versions", () => {
 
   test("toolbars link to the other version", async ({ page }) => {
     await page.goto("/ope/spec/");
-    await expect(page.getByRole("link", { name: "v0.2 (proposed draft)" })).toHaveAttribute("href", /\/ope\/spec\/0\.2\/$/);
-    await page.goto("/ope/spec/0.2/");
-    await expect(page.getByRole("link", { name: "v0.1 (published)" })).toHaveAttribute("href", /\/ope\/spec\/0\.1\/$/);
+    await expect(page.getByRole("link", { name: "v0.1 (superseded)" })).toHaveAttribute("href", /\/ope\/spec\/0\.1\/$/);
+    await page.goto("/ope/spec/0.1/");
+    await expect(page.getByRole("link", { name: "v0.2 (current)" })).toHaveAttribute("href", /\/ope\/spec\/0\.2\/$/);
   });
 
   test("markdown is served for every version", async ({ request }) => {
-    const published = await request.get("/ope/spec.md");
-    expect(await published.text()).toContain("Draft Specification v0.1");
+    const current = await request.get("/ope/spec.md");
+    expect(await current.text()).toContain("**Specification v0.2**");
     const v01 = await request.get("/ope/spec/0.1.md");
-    expect(await v01.text()).toContain("Draft Specification v0.1");
+    const v01text = await v01.text();
+    expect(v01text).toContain("Draft Specification v0.1");
+    expect(v01text.startsWith("> **Superseded.**")).toBe(true);
     const v02 = await request.get("/ope/spec/0.2.md");
-    expect(await v02.text()).toContain("Draft Specification v0.2");
+    expect(await v02.text()).toContain("**Specification v0.2**");
   });
 });
 
@@ -258,7 +265,7 @@ test.describe("Demo walkthrough", () => {
     expect(broken).toEqual([]);
   });
 
-  test("is linked from the OPE page and the v0.2 draft", async ({ page }) => {
+  test("is linked from the OPE page and the v0.2 spec", async ({ page }) => {
     await page.goto("/ope/");
     await expect(page.locator("a[href$='/ope/demo/']").first()).toBeVisible();
     await page.goto("/ope/spec/0.2/");
