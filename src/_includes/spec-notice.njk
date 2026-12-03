@@ -1,18 +1,20 @@
 {# ABOUTME: Version notice shown above a rendered specification. #}
-{# ABOUTME: Expects `v` (a spec version object); says whether it is current, proposed, or older. #}
-{% if v.version == spec.proposed %}
-<div class="not-prose mb-8 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900 ring-1 ring-inset ring-amber-900/10" role="note">
-  <strong class="font-semibold">Proposed draft, open for comment until {{ spec.commentsUntil }}.</strong>
-  v{{ v.version }} is a proposed revision of OPE and is not yet the published version. It may change in response to comments.
-  The published version is <a href="{{ '/ope/spec/' | url }}" class="font-semibold text-amber-900 underline">v{{ spec.current }}</a>.
-  <a href="{{ '/ope/demo/' | url }}" class="font-semibold text-amber-900 underline">See it working</a> ·
-  <a href="{{ spec.commentsUrl }}" class="font-semibold text-amber-900 underline">Comment on GitHub</a>.
-</div>
-{% elif spec.proposed %}
+{# ABOUTME: Expects `v` (a spec version object); says whether it is current, proposed, or superseded. #}
+{% if v.version == spec.current %}
 <div class="not-prose mb-8 rounded-xl bg-emerald-50 px-4 py-3 text-sm leading-6 text-emerald-900 ring-1 ring-inset ring-emerald-900/10" role="note">
-  <strong class="font-semibold">A revision is proposed.</strong>
-  This is v{{ v.version }}, the published version. A proposed v{{ spec.proposed }}, which rebuilds OPE on standard OAuth, is open for comment until {{ spec.commentsUntil }}.
-  <a href="{{ ('/ope/spec/' + spec.proposed + '/') | url }}" class="font-semibold text-emerald-900 underline">Read the v{{ spec.proposed }} draft</a> ·
-  <a href="{{ spec.commentsUrl }}" class="font-semibold text-emerald-900 underline">Comment on GitHub</a>
+  <strong class="font-semibold">Current version.</strong>
+  v{{ v.version }} was adopted on {{ spec.adopted[v.version] }} and supersedes v0.1. Implementers of v0.1 should start with <a href="{{ '/ope/spec/' | url }}#appendix-c-changes-from-v01" class="font-semibold text-emerald-900 underline">Appendix C</a>.
+  <a href="{{ '/ope/demo/' | url }}" class="font-semibold text-emerald-900 underline">See it working</a>
+</div>
+{% elif v.version == spec.proposed %}
+<div class="not-prose mb-8 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900 ring-1 ring-inset ring-amber-900/10" role="note">
+  <strong class="font-semibold">Proposed revision.</strong>
+  v{{ v.version }} is proposed and is not yet the current version. The current version is <a href="{{ '/ope/spec/' | url }}" class="font-semibold text-amber-900 underline">v{{ spec.current }}</a>.
+</div>
+{% else %}
+<div class="not-prose mb-8 rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900 ring-1 ring-inset ring-amber-900/10" role="note">
+  <strong class="font-semibold">Superseded.</strong>
+  v{{ v.version }} was superseded by v{{ spec.current }} on {{ spec.adopted[spec.current] }} and is kept here so links and section anchors keep working.
+  The current version is <a href="{{ '/ope/spec/' | url }}" class="font-semibold text-amber-900 underline">v{{ spec.current }}</a>; its <a href="{{ '/ope/spec/' | url }}#appendix-c-changes-from-v01" class="font-semibold text-amber-900 underline">Appendix C</a> maps every v0.1 construct to its replacement.
 </div>
 {% endif %}

@@ -1,14 +1,14 @@
 # Open Portable Entitlement (OPE)
 
-**Draft Specification v0.2**
+**Specification v0.2**
 
 | | |
 |---|---|
-| **Status** | Working Draft: proposed revision, open for public comment |
-| **Version** | 0.2, revision 5 (supersedes 0.1, 2026-03-27) |
-| **Date** | 2026-10-27 (revision 1: 2026-09-24; revisions 2 to 4: 2026-10-05) |
+| **Status** | Working Draft. Adopted 2026-12-02 as the current version of OPE, after public comment |
+| **Version** | 0.2 (supersedes 0.1, 2026-03-27) |
+| **Date** | 2026-12-02 (revision 5: 2026-10-27; revisions 2 to 4: 2026-10-05; revision 1: 2026-09-24) |
 | **Editor** | Jason Shellen <https://shellen.com> (@shellen.com on ATProto / Bluesky) |
-| **URL** | <https://feedspec.org/ope/spec/0.2/> while proposed; <https://feedspec.org/ope/spec/> once adopted |
+| **URL** | <https://feedspec.org/ope/spec/>; permanently <https://feedspec.org/ope/spec/0.2/>. v0.1 is at <https://feedspec.org/ope/spec/0.1/> |
 | **Source** | <https://github.com/shellen/open-portable-entitlement> |
 | **Issues** | <https://github.com/shellen/open-portable-entitlement/issues> |
 | **Changelog** | Appendix C, and `CHANGELOG.md` in the repository |
@@ -25,7 +25,7 @@ This is a Working Draft published by the editor for review by feed and podcast c
 
 v0.2 is a restructuring release. It adds no wire primitives of its own beyond the OAuth extension points it names (§18), shrinks the normative core to OAuth plus a small set of OPE-defined claims and objects, aligns its vocabulary with Really Simple Licensing (RSL) so that implementers of both use one set of words, and moves surface-specific material into profiles. Implementers of v0.1 should read Appendix C before anything else.
 
-v0.2 is published as a proposed revision for public comment, from 2026-11-05 to 2026-11-19, at <https://github.com/shellen/open-portable-entitlement/issues/23>. Until the comment period closes and the editor adopts it, v0.1 remains the published version of OPE at <https://feedspec.org/ope/spec/>. Comments may change this draft substantially.
+v0.2 was open for public comment from 2026-11-05 to 2026-11-19, at <https://github.com/shellen/open-portable-entitlement/issues/23>, and the editor adopted it on 2026-12-02. It supersedes v0.1, which remains available at <https://feedspec.org/ope/spec/0.1/>. Changes made during the comment period are listed in Appendix C. "Adopted" means v0.2 is the current version of OPE; it remains a Working Draft until the gates in the Roadmap are met (Part III).
 
 Comments go to the issue tracker. Substantive proposals should be filed as issues with a scenario, the text being changed, and replacement text.
 
@@ -867,7 +867,7 @@ A License Server SHOULD keep an append-only record of issuances (`jti`, `sub`, `
 
 ## 18. IANA Considerations
 
-OPE extends registries that OAuth and HTTP already maintain. None of these registrations has been requested yet; they will be filed before this specification advances past Working Draft (Roadmap). Until then every name below is provisional, and implementers SHOULD expect at most spelling changes.
+OPE extends registries that OAuth and HTTP already maintain. None of these registrations has been requested yet. The editor should file them before this specification advances past Working Draft (Roadmap), but registration is not a condition for advancing. Until a name is registered it is provisional, and implementers SHOULD expect at most spelling changes.
 
 | Registry | Entries | Defined in |
 |---|---|---|
@@ -1061,19 +1061,19 @@ Applies when a Client acts for a Subject under delegated, narrowed rights (S3). 
 
 ## E. ATProto Profile (Deferred)
 
-v0.1 §15 described integration with what ATProto then called permission spaces, and defined three lexicons under `org.feedspec.ope.*`. That work is now called **atproto spaces** (permissioned data, proposal 0016). It entered public alpha on 2026-08-20 with a reference PDS, community PDS implementations, and alpha SDKs. As of November 2026 Bluesky still ships breaking changes weekly and expects the launch "over the next several weeks" (atproto blog, 2026-11-06). The alpha should not be used in production. These notes follow the proposal text and the alpha both revised on 2026-11-12.
+v0.1 §15 described integration with what ATProto then called permission spaces, and defined three lexicons under `org.feedspec.ope.*`. That work is now called **atproto spaces** (permissioned data, proposal 0016). It entered public alpha on 2026-08-20 and public beta on 2026-12-01, when the reference PDS (0.6.0) shipped with spaces support and Bluesky and many other hosts enabled it. The proposal describes the beta as "intended for production use but has seen limited deployment", and Bluesky aims to keep further changes backward compatible (atproto blog, 2026-12-01). These notes follow the proposal text as of the beta.
 
-v0.2 defers the profile until atproto spaces reaches a stable release. The v0.1 text is preserved in `profiles/atproto/v0.1-draft.md` for reference and is not normative; it predates the current design and should not be implemented.
+v0.2 defers the profile. It was deferred until atproto spaces reached a stable release. Whether the beta is stable enough to write the profile against is a question for the next revision. The v0.1 text is preserved in `profiles/atproto/v0.1-draft.md` for reference and is not normative; it predates the current design and should not be implemented.
 
 Notes for the future profile (informative):
 
 - **The fit is direct.** Proposal 0016 lists "Gated content: paid newsletters, subscriber-only posts" among its uses. Its `managedspace` policy "defers each user access decision to an external managing app", naming paid subscriptions as an example, so no materialized member list is needed.
 - **Design: the License Server is the space's managing app.** The Publisher is the space authority: the space is anchored on its DID, with a space type of its choosing, and members' records stay in their own repos. The space's `com.atproto.managedspace.policy` names the License Server in `managingApp`, as a `did#serviceId` reference: for example the License Server's `did:web` with a service whose endpoint is its issuer. When an app asks the space host for a space credential (`com.atproto.space.authorizeSpaceSync`), the space host calls the License Server's `com.atproto.managedspace.checkAccess`:
-  - **Request.** `space`; as `repo`, the DID of the user the app acts for, taken from a delegation token minted by that user's PDS; and the app's `clientId`, if the app presented a client attestation. `repo` is absent for a request with no delegation token, and `clientId` is absent for checks prompted by writes.
+  - **Request.** `space`; as `repo`, the DID of the user the app acts for, taken from a delegation token minted by that user's PDS; and the app's `clientId`, if the app presented a client attestation. The space host sends `repo` and `clientId` when it has them; `repo` is absent for a request with no delegation token.
   - **Authentication.** atproto service auth: a JWT signed by the space authority, with `aud` set to the full `did#serviceId` and `lxm` set to the method. The License Server should check that the issuer is the authority named in `space`.
   - **Response.** `{read, write}`. `read` is true when the DID is linked to a Subject whose Entitlement record (§17) covers the Asset the space stands for. `write` is false for subscribers; the space authority is always authorized by the host. An anonymous read gets no access.
-  - **Failure.** If the License Server can't be reached, the space host denies access.
-- **Which Asset a space stands for.** The License Server must know which OPE `resource` (typically a scope, §5.5) each space it manages corresponds to. The reference implementation takes this from deployment configuration. Open: whether Protected Resource metadata should list the space, or whether the space's policy, which the host can now publish as a record in the space (`publishPolicy`), should point to OPE metadata. This ties to D4.
+  - **Failure.** If the License Server can't be reached, or doesn't answer within 10 seconds (the reference PDS's limit), the space host denies access.
+- **Which Asset a space stands for.** The License Server must know which OPE `resource` (typically a scope, §5.5) each space it manages corresponds to. The reference implementation takes this from deployment configuration. Open: whether Protected Resource metadata should list the space, or whether the space's policy, which the host can now publish as a record in the space (`publishPolicy`), should point to OPE metadata. This ties to D4. In the beta, a space is addressed as `at:space/{authority DID}/{space type}/{space key}`, with DIDs only, never handles. The alpha's form was `at://{authority DID}/space/{space type}/{space key}`.
 - **Credentials and revocation.** Space credentials stay atproto's own: issued by the space host, valid 10 minutes by default and 60 at most, and bound to the app's key with HTTP Message Signatures (RFC 9421). No License Token appears on this path. OPE contributes the entitlement decision and its lifecycle. Only the space authority can revoke a credential before it expires (`com.atproto.space.notifyCredentialsRevoked`); the managing app can't. So when an Entitlement ends, the License Server answers no from then on, and credentials already issued lapse within their lifetime, inside the hour §12 allows. A future profile could ask atproto for a way for the managing app to request early revocation.
 - **The credential admits an app; each reader is the app's to check.** A space credential lets an *application* sync the space. In the proposal's words, it "does not tell it which of its users should see that space". An app serving several users may obtain its credential with any one user's session. Deciding which of its users see the content is the app's job, enforced in the views it serves. So `checkAccess` decides which apps may sync a paid space, on behalf of an entitled Subject. It does not keep content from the app's other users. A multi-user app needs a per-user entitlement check of its own, and OPE already supplies one: the app obtains a License Token for the space's Asset for each user, through the ordinary flow (§8), and shows a user the space's content only while that user holds one. The future profile should recommend this. A single-user app (a client that syncs only for its own user) needs no extra step, because its credential was authorized for that user.
 - **Linking accounts.** The License Server must know a Subject's DID, and should require proof of control rather than accept a typed handle. The reference implementation does this with atproto OAuth:
@@ -1090,13 +1090,14 @@ Notes for the future profile (informative):
   - *Revision 5* guessed "space authority to License Server". The space authority is the Publisher; the License Server decides access for it. The question of wrapping space credentials, or issuing alongside them, falls away. The move from DPoP to HTTP Message Signatures, noted as unconfirmed in revision 5, is in the current proposal text.
   - *The 2026-11-11 notes* named the check `checkUserAccess` (`space`, `user`, `access` → `{authorized}`). The alpha published on 2026-11-05 used that name; the proposal and the 2026-11-12 alpha use `checkAccess` as above. Those notes also said credentials are revocable early without saying by whom, and listed account linking as open.
   - *The 2026-11-12 notes* treated a credential as admitting a reader. The proposal now says it admits an app, which decides for itself which of its users see the content (see above).
-- **Implementation status.** The reference implementation's License Server (Appendix B) is a managing app, answering both method names during the alpha. It links accounts as described above. Against Bluesky's spaces-alpha PDS run locally, it has been tested end to end:
+  - *The 2026-11-13 notes* described spaces as an alpha with weekly breaking changes, and the reference implementation as tested against the 2026-11-12 alpha. The beta also changed how spaces are addressed (above).
+- **Implementation status.** The reference implementation's License Server (Appendix B) is a managing app. It answers `checkAccess`, accepts space addresses in the beta's and the alpha's forms, and still answers the November 5 alpha's `checkUserAccess`. It links accounts as described above. Against Bluesky's reference PDS run locally, it has been tested end to end:
   1. A Subject links their account through the PDS's sign-in page.
   2. The Publisher writes posts into a managed space.
   3. The space host consults the License Server before issuing a credential.
   4. An app reads the posts with that credential.
 
-  It refuses Subjects without an Entitlement and unlinked accounts, and stops issuing once an Entitlement ends. These tests run against the 2026-11-12 alpha. Account linking also works on the hosted demo with a real Bluesky account (2026-11-12). The demo also includes a multi-user app that follows the recommendation above. It syncs a managed space once, using one Subject's session, and then shows its posts only to users it holds a License Token for, re-checking by refresh. Against the same alpha PDS, a user of that app with no Entitlement stays locked out even though the app holds the posts. A Subject who subscribes from the app sees them without linking an atproto account. An ended Entitlement locks that Subject's view at the next refresh. It has not run against a hosted space, because the alpha's hosted server is invite-only.
+  It refuses Subjects without an Entitlement and unlinked accounts, and stops issuing once an Entitlement ends. These tests run against PDS 0.6.1, the beta (2026-12-02). Account linking also works on the hosted demo with a real Bluesky account (2026-11-12). The demo also includes a multi-user app that follows the recommendation above. It syncs a managed space once, using one Subject's session, and then shows its posts only to users it holds a License Token for, re-checking by refresh. Against the same PDS, a user of that app with no Entitlement stays locked out even though the app holds the posts. A Subject who subscribes from the app sees them without linking an atproto account. An ended Entitlement locks that Subject's view at the next refresh. It has not yet run against a space on a hosted PDS, which the beta now makes possible.
 
 Two v0.2 core decisions were made with ATProto in mind: Asset identifiers are defined as URIs, so a future profile can admit non-`https` ones once metadata exists for them (§5.2 requires `https` today), and `sub` is issuer-scoped rather than a DID, so a future profile can map either way.
 
@@ -1110,7 +1111,7 @@ Two v0.2 core decisions were made with ATProto in mind: Asset identifiers are de
 |---|---|---|
 | **Conformance kit** | Editor | JSON Schemas and signed test vectors (§16). Gate for advancing past Working Draft. |
 | **Second implementer** | Editor | One independent Client and one independent License Server (D8). Gate for advancing past Working Draft. |
-| **IANA registrations** | Editor | File the registrations in §18, coordinating the shared `License` names with RSL. Gate for advancing past Working Draft. |
+| **IANA registrations** | Editor | File the registrations in §18, coordinating the shared `License` names with RSL. Should be done before advancing past Working Draft, but not a gate. |
 | **Alignment proposal to RSL** | Editor | OPE stands alone (§0.1 goal 5). Separately, four issues have been filed with RSL's Technical Steering Committee that would improve RSL for all users: public clients and sender-constrained tokens, a structured token profile on RFC 9068, an RFC 7009 revocation endpoint, and a JSON serialization of terms. Once OPE has independent implementations, the editor intends to propose to the TSC how an RSL License Server could add the OPE profile for human subjects, and how a Publisher's RSL document could serve as OPE Terms. Whether to pursue that is RSL's decision; OPE's roadmap does not depend on the answer. |
 
 ## Worked Example: S1, Pro Feature in a Third-Party App
@@ -1163,7 +1164,7 @@ A member buys the pro tier of *Inkwell*, a writing tool, and wants "pro export" 
 9. **Handle refusals.** On `401` with `invalid_token`, refresh once, then re-authorize. On `403` with `insufficient_scope`, authorize for this Asset. On `403` with `no_entitlement`, show the Offers; do not re-authorize. On `403` with `quota_exceeded`, tell the Subject; do not retry. On `503`, retry per `Retry-After`.
 10. **Refresh** before `exp`, sending the same `resource` the token was requested with (or, for a bundle, the Asset needed), and keep tokens in platform-private storage (§14).
 
-**Reference implementations.** The Eleventy demo (<https://github.com/shellen/ope-eleventy-demo>) implements this draft: a Publisher with the Feeds and Web profiles, a License Server, and a reader app. Its License Server also prototypes Profile E's managing app. It runs live, with a walkthrough at <https://feedspec.org/ope/demo/>. A production-grade License Server remains planned. Neither is a substitute for the conformance kit in §16.
+**Reference implementations.** The Eleventy demo (<https://github.com/shellen/ope-eleventy-demo>) implements v0.2: a Publisher with the Feeds and Web profiles, a License Server, and a reader app. Its License Server also prototypes Profile E's managing app. It runs live, with a walkthrough at <https://feedspec.org/ope/demo/>. A production-grade License Server remains planned. Neither is a substitute for the conformance kit in §16.
 
 ## Appendix C: Changes from v0.1
 
@@ -1205,6 +1206,10 @@ Structural. v0.1 was 24 sections in one document. v0.2 is a core of 19 sections 
 - *Scope metadata (editor decision of 2026-11-05).* Besides per-URL metadata, a Publisher may publish one RFC 9728 document for a whole scope, found from a feed's channel-level Offer or the new `ope_scope` challenge parameter, on the Asset's own origin. Clients parse metadata as JSON whatever its `Content-Type`, so static hosts work (§5.6, §7.1, §13.2, Profile A).
 
 Known issue carried to revision 6: several gated Assets per feed item (an mp3 and an opus encoding, or an episode and its transcript).
+
+**Adoption (2026-12-02).** The comment period (2026-11-05 to 2026-11-19, <https://github.com/shellen/open-portable-entitlement/issues/23>) closed with no comments from outside the editor. The editor adopted v0.2, as revised during the comment period, as the current version of OPE; it supersedes v0.1, which stays at <https://feedspec.org/ope/spec/0.1/>. The changes made during the comment period are listed below: one correction (2026-11-06), which brought §11.4, §5.4, and Appendix B into line with §7.1 and added one requirement to §7.1, and informative clarifications and updates that change no requirement. Feedback from implementers designing an entitlement broker, recorded in the comment issue, is not acted on in v0.2; it bears on D4 (non-`https` identifiers) and on subjects that are not one person, and is left for a later revision. Two changes on adoption, neither changing a requirement on implementers:
+- The Roadmap: filing the IANA registrations in §18 is recommended before advancing past Working Draft rather than required (§18, Roadmap).
+- Profile E's notes, updated for the atproto spaces public beta of 2026-12-01 (informative): the beta's status; space addresses in the `at:space/` form, also noted in D4; `checkAccess` parameters sent when the host has them, and a 10-second limit; and the reference implementation tested against PDS 0.6.1. Profile E stays deferred.
 
 **Update during the comment period (2026-11-13).** Informative only. Follows the atproto spaces proposal and alpha revised on 2026-11-12, as announced in the comment issue (<https://github.com/shellen/open-portable-entitlement/issues/23#issuecomment-6839596851>):
 - the alpha now uses `checkAccess`, as the notes already described;
@@ -1274,7 +1279,7 @@ No requirement changes; Profile E stays deferred.
 | D1 | *Closed in revision 5.* The text is licensed under the Apache License 2.0, as is everything else in the repository. | | |
 | D2 | Offer `payment.type` values. Six are defined, aligned with RSL where RSL has the word. Decide whether `rental` and `institutional`, which RSL lacks, should be proposed to RSL or remain OPE-only. | Editor | With the alignment proposal |
 | D3 | Terms `sha256` on content that varies by viewer (localized pages, A/B tests). Decide whether the digest should be of a canonical representation the Publisher nominates. | Editor | v0.3 |
-| D4 | Non-`https` Asset identifiers (§5.2), and scope matching for them (§5.5). Needs a discovery path, since RFC 9728 metadata requires `https`, and depends in part on atproto spaces' URI syntax. Revisit once that settles. | Editor, with ATProto community | Profile E revival |
+| D4 | Non-`https` Asset identifiers (§5.2), and scope matching for them (§5.5). Needs a discovery path, since RFC 9728 metadata requires `https`, and depends in part on atproto spaces' URI syntax, which the beta settled as `at:space/…` (2026-12-01; Profile E). Revisit with Profile E. | Editor, with ATProto community | Profile E revival |
 | D5 | Whether §5.2(3) should make query components MUST NOT rather than SHOULD NOT. | Editor | v0.3 |
 | D6 | Agents profile: `operations` grammar and delegated revocation (Profile D). `act` chaining is settled for v0.2 as one hop only. | Editor | v0.3 |
 | D7 | Whether `remaining` belongs in the token at all, given the Resource Server is the source of truth (Profile C). | Editor | v0.3 |

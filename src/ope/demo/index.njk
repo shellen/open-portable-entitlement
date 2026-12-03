@@ -96,9 +96,9 @@ spaceSteps:
 
 <section class="py-20 sm:py-28">
   <div class="max-w-5xl mx-auto px-6 lg:px-8">
-    <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-400/20">Live demo · OPE v0.2, proposed</span>
+    <span class="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-400/20">Live demo · OPE v0.2</span>
     <h1 class="mt-6 text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-900 text-balance">Subscribe once, read on the site or in any app</h1>
-    <p class="mt-4 max-w-2xl text-base leading-7 text-zinc-600">A reader subscribes to a blog at its <strong class="font-semibold text-zinc-900">License Server</strong>, then reads subscriber-only posts on the blog itself and in a separate reader app, with no second subscription. The blog never handles a password or a payment. Every screenshot below is from the live demo, which implements the <a href="{{ '/ope/spec/0.2/' | url }}" class="text-emerald-700 underline">v0.2 draft</a>.</p>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-zinc-600">A reader subscribes to a blog at its <strong class="font-semibold text-zinc-900">License Server</strong>, then reads subscriber-only posts on the blog itself and in a separate reader app, with no second subscription. The blog never handles a password or a payment. Every screenshot below is from the live demo, which implements <a href="{{ '/ope/spec/' | url }}" class="text-emerald-700 underline">OPE v0.2</a>.</p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a href="{{ demo.post }}" class="rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-zinc-900 hover:bg-emerald-400 no-underline transition-colors">Try it on the blog</a>
       <a href="{{ demo.reader }}" class="rounded-full px-4 py-2 text-sm font-semibold text-zinc-600 ring-1 ring-inset ring-zinc-900/10 hover:text-zinc-900 hover:ring-zinc-900/20 no-underline transition-colors">Open the reader app</a>
@@ -126,7 +126,7 @@ spaceSteps:
 <section class="pb-20" aria-labelledby="on-blog">
   <div class="max-w-5xl mx-auto px-6 lg:px-8">
     <h2 id="on-blog" class="text-2xl font-semibold tracking-tight text-zinc-900">On the blog itself</h2>
-    <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">The site unlocks its own posts in the browser (the draft's Web profile).</p>
+    <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">The site unlocks its own posts in the browser (the spec's Web profile).</p>
     <ol class="mt-8 grid gap-6 list-none p-0">
       {% for s in blogSteps %}{{ step(s, loop.index) }}{% endfor %}
     </ol>
@@ -158,8 +158,8 @@ spaceSteps:
 <section class="pb-20" aria-labelledby="many-users">
   <div class="max-w-5xl mx-auto px-6 lg:px-8">
     <h2 id="many-users" class="text-2xl font-semibold tracking-tight text-zinc-900">One app, many users: subscriber-only posts on atproto</h2>
-    <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">In atproto spaces, now in alpha, a space admits an <em>app</em>, not each reader. An app that serves many people syncs a space once, then has to decide which of its users see it. The <a href="{{ demo.spaceApp }}" class="text-emerald-700 underline">space app</a> decides with OPE. The page plays the app and its users at once.</p>
-    <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">On the hosted demo, the space is a stand-in: Bluesky's spaces alpha is invite-only, so the app syncs the blog's subscriber-only posts. Run locally, the same app syncs a real space on Bluesky's alpha server, where the License Server decides who the space admits.</p>
+    <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">In atproto spaces, now in public beta, a space admits an <em>app</em>, not each reader. An app that serves many people syncs a space once, then has to decide which of its users see it. The <a href="{{ demo.spaceApp }}" class="text-emerald-700 underline">space app</a> decides with OPE. The page plays the app and its users at once.</p>
+    <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">On the hosted demo, the space is a stand-in: no atproto space is set up for it yet, so the app syncs the blog's subscriber-only posts. Run locally, the same app syncs a real space on Bluesky's reference PDS, where the License Server decides who the space admits.</p>
     <ol class="mt-8 grid gap-6 list-none p-0">
       {% for s in spaceSteps %}{{ step(s, loop.index + blogSteps.length + appSteps.length) }}{% endfor %}
     </ol>
@@ -171,12 +171,12 @@ spaceSteps:
     <div class="rounded-2xl bg-white p-6 sm:p-8 ring-1 ring-zinc-900/5">
       <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-900/10">Prototype</span>
       <h2 id="atproto" class="mt-4 text-xl font-semibold tracking-tight text-zinc-900">Subscriber-only posts on atproto</h2>
-      <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">atproto spaces, now in alpha, let a space hand each "may this account read?" decision to an outside service. The demo's License Server can be that service, answering from the same subscription. See the <a href="{{ '/ope/spec/0.2/' | url }}#e-atproto-profile-deferred" class="text-emerald-700 underline">Profile E notes</a> and <a href="{{ demo.atproto }}" class="text-emerald-700 underline">the demo's atproto page</a>. The space app above is the part you can try on the hosted demo.</p>
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">atproto spaces, now in public beta, let a space hand each "may this account read?" decision to an outside service. The demo's License Server can be that service, answering from the same subscription. See the <a href="{{ '/ope/spec/0.2/' | url }}#e-atproto-profile-deferred" class="text-emerald-700 underline">Profile E notes</a> and <a href="{{ demo.atproto }}" class="text-emerald-700 underline">the demo's atproto page</a>. The space app above is the part you can try on the hosted demo.</p>
       <div class="mt-6 grid gap-6 sm:grid-cols-2">
         <div>
           <p class="text-sm font-semibold text-zinc-900">Works</p>
           <ul class="mt-2 space-y-1.5 text-sm leading-6 text-zinc-600 list-disc pl-5">
-            <li>The whole path, against Bluesky's own spaces-alpha server run locally. A reader signs in with their atproto account to link it. The space asks the License Server before issuing a credential. An app reads the posts with that credential.</li>
+            <li>The whole path, against Bluesky's reference PDS with spaces (the beta) run locally. A reader signs in with their atproto account to link it. The space asks the License Server before issuing a credential. An app reads the posts with that credential.</li>
             <li>Credentials go only to linked readers with an active subscription. Each request must be signed by the space's owner.</li>
             <li>A multi-user app syncs the space once, then shows the posts only to users with their own subscription, checked with an OPE License Token. You can <a href="{{ demo.spaceApp }}" class="text-emerald-700 underline">open it</a>; on the hosted demo the space is a stand-in.</li>
           </ul>
@@ -184,7 +184,7 @@ spaceSteps:
         <div>
           <p class="text-sm font-semibold text-zinc-900">Not yet</p>
           <ul class="mt-2 space-y-1.5 text-sm leading-6 text-zinc-600 list-disc pl-5">
-            <li>A hosted space (the alpha is invite-only), so the live space app uses a stand-in.</li>
+            <li>A hosted space, so the live space app uses a stand-in. Since the beta, hosted PDSes support spaces.</li>
             <li>Spaces in the demo's reader app.</li>
             <li>Cutting off a credential already issued: after a cancellation, it lasts until it expires (10 minutes).</li>
           </ul>
@@ -198,6 +198,6 @@ spaceSteps:
   <div class="max-w-5xl mx-auto px-6 lg:px-8">
     <h2 id="run" class="text-2xl font-semibold tracking-tight text-zinc-900">Run it yourself</h2>
     <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-600">The <a href="{{ demo.repo }}" class="text-emerald-700 underline">demo's source</a> runs locally with one command (<code>./run-demo.sh</code>), and puts both servers on a Cloudflare account with another (<code>./deploy-cloudflare.sh</code>). Adding OPE to your own Eleventy site takes four steps with <code>eleventy-plugin-ope</code>. You don't run a License Server yourself.</p>
-    <p class="mt-6 text-xs text-zinc-500">Screenshots captured {{ demo.captured }} from the live demo. The demo implements a proposed draft, which may change in response to <a href="{{ spec.commentsUrl }}" class="underline">comments</a>.</p>
+    <p class="mt-6 text-xs text-zinc-500">Screenshots captured {{ demo.captured }} from the live demo.</p>
   </div>
 </section>

@@ -11,7 +11,7 @@
   </a>
   <span class="sm:ml-auto flex gap-4">
     {% for ver, other in spec.versions %}{% if ver != v.version %}
-    <a href="{{ ('/ope/spec/' + ver + '/') | url }}" class="text-zinc-600 hover:text-zinc-900 underline underline-offset-2 transition-colors">v{{ ver }}{% if ver == spec.proposed %} (proposed draft){% elif ver == spec.current %} (published){% endif %}</a>
+    <a href="{{ ('/ope/spec/' + ver + '/') | url }}" class="text-zinc-600 hover:text-zinc-900 underline underline-offset-2 transition-colors">v{{ ver }}{% if ver == spec.current %} (current){% elif ver == spec.proposed %} (proposed){% else %} (superseded){% endif %}</a>
     {% endif %}{% endfor %}
   </span>
 </div>

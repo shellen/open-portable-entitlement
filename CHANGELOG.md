@@ -4,14 +4,33 @@ Changes to the Open Portable Entitlement specification (`OPE-Specification.md`).
 Appendix C of the specification is the authoritative record of what changed between
 versions; this file is the short index. Site-only changes are not listed.
 
-## 0.2 — Proposed draft, open for comment
+## 0.2 — 2026-12-02
 
-Published for public comment at <https://feedspec.org/ope/spec/0.2/>; it moves to
-<https://feedspec.org/ope/spec/> if adopted. v0.1 remains the published version until then.
-v0.2 is a
+The current version, served at <https://feedspec.org/ope/spec/> and permanently at
+<https://feedspec.org/ope/spec/0.2/>; source in `OPE-Specification.md`. v0.2 is a
 restructuring release: a §0–§18 core built on OAuth 2.0 and its RFCs, five
 profiles (Feeds, Web, API and Feature, Agents, ATProto), and appendices. Implementers of
 v0.1 should start with Appendix C, which maps every v0.1 construct to its replacement.
+
+### Adopted — 2026-12-02
+
+- v0.2 is adopted as the current version and supersedes v0.1. The public comment period
+  (2026-11-05 to 2026-11-19, <https://github.com/shellen/open-portable-entitlement/issues/23>)
+  closed with no comments from outside the editor. The adopted text is revision 5 with the
+  comment-period changes below and the two changes that follow; no requirement changed
+  on adoption. v0.2 remains a Working Draft until the Roadmap's gates are met.
+- Feedback from implementers designing an entitlement broker, recorded in the comment
+  issue, is not acted on in v0.2 (it bears on D4 and on non-person subjects).
+- Roadmap: filing the IANA registrations in §18 is recommended before advancing past
+  Working Draft, no longer a gate. The conformance kit and a second implementer still are.
+- Informative. Profile E's notes follow the atproto spaces public beta (2026-12-01):
+  - the beta's status replaces the alpha's; Profile E stays deferred, and whether to
+    write it against the beta is left to the next revision;
+  - spaces are addressed as `at:space/{authority}/{type}/{key}` (was
+    `at://{authority}/space/{type}/{key}`), also noted in D4;
+  - `checkAccess` gets `repo` and `clientId` when the host has them, and the reference
+    PDS gives the managing app 10 seconds;
+  - the reference implementation is tested against PDS 0.6.1, the beta.
 
 ### Update during the comment period — 2026-11-13
 
@@ -175,9 +194,9 @@ Appendix C):
 
 ## 0.1 — 2026-03-27
 
-First public draft, and the published version while v0.2 is under comment. Served at
-<https://feedspec.org/ope/spec/> and permanently at <https://feedspec.org/ope/spec/0.1/>;
-source in `archive/OPE-Specification-0.1.md`.
+First public draft. Superseded by 0.2 on 2026-12-02. Served permanently at
+<https://feedspec.org/ope/spec/0.1/>, with a note that it is superseded; source in
+`archive/OPE-Specification-0.1.md`.
 
 Changes made to the v0.1 text after first publication:
 
