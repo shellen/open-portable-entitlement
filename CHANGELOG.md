@@ -17,12 +17,20 @@ v0.1 should start with Appendix C, which maps every v0.1 construct to its replac
 - v0.2 is adopted as the current version and supersedes v0.1. The public comment period
   (2026-11-05 to 2026-11-19, <https://github.com/shellen/open-portable-entitlement/issues/23>)
   closed with no comments from outside the editor. The adopted text is revision 5 with the
-  comment-period changes below and the Roadmap change that follows; no requirement changed
+  comment-period changes below and the two changes that follow; no requirement changed
   on adoption. v0.2 remains a Working Draft until the Roadmap's gates are met.
 - Feedback from implementers designing an entitlement broker, recorded in the comment
   issue, is not acted on in v0.2 (it bears on D4 and on non-person subjects).
 - Roadmap: filing the IANA registrations in §18 is recommended before advancing past
   Working Draft, no longer a gate. The conformance kit and a second implementer still are.
+- Informative. Profile E's notes follow the atproto spaces public beta (2026-12-01):
+  - the beta's status replaces the alpha's; Profile E stays deferred, and whether to
+    write it against the beta is left to the next revision;
+  - spaces are addressed as `at:space/{authority}/{type}/{key}` (was
+    `at://{authority}/space/{type}/{key}`), also noted in D4;
+  - `checkAccess` gets `repo` and `clientId` when the host has them, and the reference
+    PDS gives the managing app 10 seconds;
+  - the reference implementation is tested against PDS 0.6.1, the beta.
 
 ### Update during the comment period — 2026-11-13
 
